@@ -1,42 +1,73 @@
-from funções import inicio,fim,tri_float,linha
-import os
-
-# Funções de processamento
-def converter_cm():
-    cm = tri_float("Digite o valor dos centímetros a converter --> ")
-    polegadas = cm/2.54
-    print(f"Conversão em polegadas = {polegadas}")
-def converter_pol():
-    polegadas = tri_float("Digite o valor das polegadas a coverter --> ")
-    cm = polegadas*2.54
-    print(f"Conversão em centímetro = {cm}")
+﻿from funções import fim, tri_float
 
 
-# MENU do conversor
-def menu():
+# A linha de asteriscos separa o título e o menu.
+def linha() -> None:
+    print("*" * 55)
+
+
+def converter_cm() -> None:
+    # Entradas
+    while True:
+        cm = tri_float("Digite o valor dos centímetros a converter --> ")
+        if cm > 0:
+            break
+        print("Erro! O valor deve ser superior a zero.\n")
+
+    # Processamento
+    polegadas = cm / 2.54
+
+    # Saída
+    print(f"Conversão em polegadas = {polegadas:.2f}\n")
+
+
+def converter_pol() -> None:
+    # Entradas
+    while True:
+        polegadas = tri_float("Digite o valor das polegadas a converter --> ")
+        if polegadas > 0:
+            break
+        print("Erro! O valor deve ser superior a zero.\n")
+
+    # Processamento
+    cm = polegadas * 2.54
+
+    # Saída
+    print(f"Conversão em centímetros = {cm:.2f}\n")
+
+
+def menu() -> None:
     print("[C] Polegadas --> Centímetros\n[P] Centímetros --> Polegadas\n[S] Sair")
     linha()
-    escolha = input("\nPrima a tecla de uma opção valida --> ").lower().strip()
-    return escolha
 
 
-def main():
+def main() -> None:
+    # Título
+    linha()
+    print("\tCONVERSOR DE MEDIDAS DE COMPRIMENTO\n\tPOLEGADAS <--> CENTÍMETROS")
+    print("\t@2026 por Rodrigo Galante")
+    linha()
+
     while True:
-        os.system("cls")
-        #Titulo
-        inicio("CONVERSOR DE MEDIDAS DE COMPRIMENTO\nPOLEGADAS <--> CENTÍMETROS")
-        print("MENU")
-        linha()
-        escolha = menu()
-        #Escolha de processamento
+        # Entradas
+        menu()
+        escolha = input("Prima a tecla de uma opção válida --> ").strip().lower()
+
+        # Processamento
         match escolha:
             case "c":
                 converter_pol()
             case "p":
                 converter_cm()
             case "s":
-                break # Sair do programa
+                break
             case _:
-                print("ERRO")
+                print("Erro! Escolha C, P ou S.\n")
+
+    # Finalização
     fim()
-main()
+
+
+# Inicia o programa quando este ficheiro é executado.
+if __name__ == "__main__":
+    main()
