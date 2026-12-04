@@ -1,3 +1,4 @@
+import time
 # Imprimir o título e o nome do programador
 def inicio(titulo: str) -> None:
     linha()
@@ -11,8 +12,15 @@ def fim() -> None:
     linha()
     print()
     input("Prima ENTER para terminar...")
-
-
+# fazer um delay de {segundos} para acabar o programa
+def delay(segundos: int) -> None:
+    print(f"\nO programa vai terminar em")
+    for i in range(segundos,0,-1):
+        if(i >= 60):
+            print(f"\r...{i//60} Minutos e {i - ((i//60) * 60)} segundos ...",end=" ")
+        else:
+            print(f"\r...{i} Segundos ...",end="                  ")
+        time.sleep(1)
 # Ler um número inteiro e repetir a pergunta se a entrada for inválida
 def tri_int(titulo: str) -> int:
     while True:
